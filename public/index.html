@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PixelShrink | Image Thumbnail Generator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header class="site-header">
+    <a href="/" class="brand"><span class="brand-icon">P</span> pixelshrink.</a>
+    <span class="header-label"><span class="status-dot"></span> IMAGE WORKSPACE</span>
+</header>
+
+<main class="main-container">
+
+    <section class="intro">
+        <div>
+            <span class="eyebrow">IMAGE OPTIMIZATION, SIMPLIFIED</span>
+            <h1>Smaller images. Same big impact.</h1>
+            <p>Upload an image and generate an optimized thumbnail in seconds. Simple, fast and powered by serverless technology.</p>
+        </div>
+    </section>
+
+    <section class="workspace-grid">
+
+        <!-- LEFT: IMAGE SOURCE -->
+        <div class="panel">
+            <div class="panel-heading">
+                <span class="panel-number">01</span>
+                <h2>Image source</h2>
+            </div>
+
+            <input type="file" id="imageInput" accept="image/jpeg,image/png,image/webp" hidden>
+
+            <div class="upload-area" id="uploadArea">
+                <div class="upload-icon">↑</div>
+                <strong>Drop image here</strong>
+                <span>or <label for="imageInput" class="browse-link">browse files</label></span>
+                <small>JPEG, PNG or WEBP · Maximum 10 MB</small>
+            </div>
+
+            <div class="selected-file" id="selectedFile" hidden>
+                <div class="file-icon">IMG</div>
+                <div class="file-details">
+                    <strong id="fileName">image.jpg</strong>
+                    <span id="fileSize">0 KB</span>
+                </div>
+                <button type="button" id="removeFile" class="remove-file" aria-label="Remove image">&times;</button>
+            </div>
+
+            <div class="or-divider"><span>OR USE AN IMAGE URL</span></div>
+
+            <label for="imageUrlInput" class="field-label">Paste image URL</label>
+            <input type="url" id="imageUrlInput" class="url-input" placeholder="https://example.com/image.jpg">
+            <p class="field-hint">Use a direct, publicly accessible image URL.</p>
+        </div>
+
+        <!-- RIGHT: THUMBNAIL SETTINGS -->
+        <div class="panel">
+            <div class="panel-heading">
+                <span class="panel-number">02</span>
+                <h2>Output settings</h2>
+            </div>
+
+            <label for="thumbnailWidth" class="field-label">Thumbnail width</label>
+
+            <div class="width-display">
+                <strong id="widthDisplay">300</strong>
+                <span>px</span>
+            </div>
+
+            <div class="preset-options">
+                <button type="button" class="preset-button" data-width="150">150</button>
+                <button type="button" class="preset-button active" data-width="300">300</button>
+                <button type="button" class="preset-button" data-width="600">600</button>
+                <button type="button" class="preset-button" data-width="1024">1024</button>
+            </div>
+
+            <div class="custom-width">
+                <input type="number" id="thumbnailWidth" min="50" max="1200" step="1" value="300">
+                <span>pixels · 50–1200</span>
+            </div>
+
+            <p class="field-hint">Height adjusts automatically to preserve proportions.</p>
+
+            <button type="button" id="generateButton" class="generate-button" disabled>
+                Generate thumbnail <span>→</span>
+            </button>
+
+            <p id="statusMessage" class="status-message" role="status" aria-live="polite"></p>
+        </div>
+
+    </section>
+
+    <!-- RESULTS -->
+    <section id="results" class="results-section" hidden>
+        <div class="results-heading">
+            <div>
+                <span class="eyebrow">03 / YOUR OUTPUT</span>
+                <h2>Preview & download</h2>
+            </div>
+            <span class="success-label"><span class="status-dot"></span> COMPLETE</span>
+        </div>
+
+        <div class="preview-grid">
+            <article class="preview-card">
+                <div class="preview-heading"><h3>Original image</h3><span>BEFORE</span></div>
+                <div class="image-preview">
+                    <img id="originalPreview" src="" alt="Original image">
+                </div>
+                <div class="preview-info">
+                    <span id="originalDimensions">—</span>
+                    <span id="originalFormat">—</span>
+                </div>
+            </article>
+
+            <article class="preview-card">
+                <div class="preview-heading"><h3>Optimized thumbnail</h3><span>AFTER</span></div>
+                <div class="image-preview">
+                    <img id="thumbnailPreview" src="" alt="Generated thumbnail">
+                </div>
+                <div class="preview-info">
+                    <span id="thumbnailDimensions">—</span>
+                    <span>JPEG</span>
+                </div>
+            </article>
+        </div>
+
+        <div class="metadata-panel">
+            <div class="metadata-item"><span>Original size</span><strong id="originalSize">—</strong></div>
+            <div class="metadata-item"><span>Thumbnail size</span><strong id="thumbnailSize">—</strong></div>
+            <div class="metadata-item highlight-metadata"><span>Space saved</span><strong id="spaceSaved">—</strong></div>
+        </div>
+
+        <button type="button" id="downloadButton" class="download-button">
+            Download thumbnail ↓
+        </button>
+    </section>
+
+    <footer class="technology-strip">
+        <span>POWERED BY</span>
+        <strong>Python</strong><i></i><strong>Pillow</strong><i></i><strong>Vercel Serverless</strong>
+    </footer>
+
+</main>
+
+<script src="/script.js"></script>
+</body>
+</html>

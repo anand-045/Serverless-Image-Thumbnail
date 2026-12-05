@@ -1,0 +1,8 @@
+.venv/
+.vercel/
+__pycache__/
+*.pyc
+.env
+vercel-debug.log
+production-thumbnail.jpg
+thumbnail-output.jpg
