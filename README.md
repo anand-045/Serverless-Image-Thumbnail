@@ -9,7 +9,7 @@ optimized JPEG thumbnail as a data URI. Includes a small web UI.
 ## Features
 
 - Upload an image (up to 10 MB) or paste a public image URL
-- Choose a thumbnail width from 50 to 1200 px (aspect ratio preserved)
+- Choose a thumbnail size from 50 to 1200 px for the longest side (aspect ratio preserved)
 - Returns original/thumbnail dimensions, format and file sizes
 - Returns the thumbnail as a `data:image/jpeg;base64,...` URI
 - CORS enabled, consistent JSON errors, validation with 400 responses
@@ -49,7 +49,7 @@ Routing (in `app.py`):
 |---|---|---|---|
 | `image_base64` | string | one of | Base64 of the image; a `data:image/...;base64,` prefix is accepted |
 | `image_url` | string | one of | Public `http(s)` URL pointing directly to the image |
-| `thumbnail_width` | integer | no | 50–1200, default 300 |
+| `thumbnail_width` | integer | no | 50–1200, default 300; limits the longest side of the thumbnail |
 
 **Success: 200**
 
